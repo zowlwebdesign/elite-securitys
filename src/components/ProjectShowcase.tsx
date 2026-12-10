@@ -1,4 +1,6 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import { buildWebpSrcSet } from "../utils/media";
 
 export interface ProjectShowcaseItem {
   key: string;
@@ -19,7 +21,61 @@ interface ProjectShowcaseProps {
 
 export function ProjectShowcase({ items, label }: ProjectShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [nearView, setNearView] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+
   const active = items[activeIndex] ?? items[0];
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setNearView(true);
+          nearObserver.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    nearObserver.observe(el);
+
+    const visObserver = new IntersectionObserver(
+      (entries) => {
+        setInView(entries[0]?.isIntersecting ?? false);
+      },
+      { threshold: 0.15 }
+    );
+    visObserver.observe(el);
+
+    return () => {
+      nearObserver.disconnect();
+      visObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    const syncPlayback = () => {
+      if (inView && !document.hidden && !reduced) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    };
+
+    syncPlayback();
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
+  }, [inView, reduced, active?.video]);
 
   if (!active) return null;
 
@@ -67,26 +123,49 @@ export function ProjectShowcase({ items, label }: ProjectShowcaseProps) {
           })}
         </div>
 
-        <div className="proj-stage proj-stage-media" role="tabpanel" aria-live="polite">
+        <div
+          ref={stageRef}
+          className="proj-stage proj-stage-media"
+          role="tabpanel"
+          aria-live="polite"
+        >
           {active.video ? (
-            <video
-              key={active.video}
-              className="proj-media-el"
-              src={active.video}
-              poster={active.poster}
-              width={720}
-              height={1280}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
+            nearView && !reduced ? (
+              <video
+                ref={videoRef}
+                key={active.video}
+                className="proj-media-el"
+                src={active.video}
+                poster={active.poster}
+                width={active.width ?? 720}
+                height={active.height ?? 1280}
+                autoPlay={inView}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : active.poster ? (
+              <img
+                key={active.poster}
+                className="proj-media-el"
+                src={active.poster}
+                srcSet={buildWebpSrcSet(active.poster, active.width ?? 720)}
+                sizes="(min-width: 900px) 440px, 100vw"
+                width={active.width ?? 720}
+                height={active.height ?? 1280}
+                alt={active.alt ?? active.title}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null
           ) : active.image ? (
             <img
               key={active.image}
               className="proj-media-el"
               src={active.image}
+              srcSet={buildWebpSrcSet(active.image, active.width)}
+              sizes="(min-width: 900px) 440px, 100vw"
               width={active.width}
               height={active.height}
               alt={active.alt ?? active.title}

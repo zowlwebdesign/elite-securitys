@@ -4,6 +4,9 @@ export const SITE = {
   mail: "elitesecurty@gmail.com",
   phone: "315 583 2727",
   phoneHref: "tel:+573155832727",
+  whatsappNumber: "573155832727",
+  whatsappMessage:
+    "Hola Elite Securitys, me gustaría solicitar información y una cotización.",
   coverage: ["Bogotá", "Chía", "Zipaquirá", "Cota"] as const,
   coverageText: "Bogotá · Chía · Zipaquirá · Cota",
   defaultTitle:
@@ -11,6 +14,10 @@ export const SITE = {
   defaultDescription:
     "Fabricación de puertas de seguridad, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. Solicite su cotización.",
 } as const;
+
+export function getWhatsAppUrl(message: string = SITE.whatsappMessage): string {
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const ROUTE_TITLES: Record<string, string> = {
   "/": SITE.defaultTitle,

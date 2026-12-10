@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { SERVICE_SHOWCASE_SLIDES } from "../data/services";
 import { AppLink } from "../context/NavigationContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { buildWebpSrcSet } from "../utils/media";
 
 export function ServicesShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -85,11 +86,14 @@ export function ServicesShowcase() {
                     <div className="sv-slide-media">
                       <img
                         src={slide.image}
+                        srcSet={buildWebpSrcSet(slide.image!, slide.width)}
+                        sizes="(min-width: 860px) 420px, 100vw"
                         width={slide.width}
                         height={slide.height}
                         alt={slide.imageAlt ?? slide.title}
                         loading="lazy"
                         decoding="async"
+                        fetchPriority={isActive ? "auto" : "low"}
                       />
                       <div className="sv-slide-scrim" aria-hidden="true" />
                     </div>

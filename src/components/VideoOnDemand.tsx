@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { buildWebpSrcSet } from "../utils/media";
+
+const PROMO_POSTER = "/images/video/video-promocional-elite-securitys.webp";
 
 export function VideoOnDemand() {
   const [loaded, setLoaded] = useState(false);
@@ -9,17 +12,20 @@ export function VideoOnDemand() {
         <video
           className="vid-player"
           src="/images/video/video-promocional-elite-securitys.mp4"
-          poster="/images/video/video-promocional-elite-securitys.webp"
+          poster={PROMO_POSTER}
           width={720}
           height={1280}
           controls
           autoPlay
           playsInline
+          preload="metadata"
         />
       ) : (
         <>
           <img
-            src="/images/video/video-promocional-elite-securitys.webp"
+            src={PROMO_POSTER}
+            srcSet={buildWebpSrcSet(PROMO_POSTER, 720)}
+            sizes="(min-width: 900px) 380px, 100vw"
             width={720}
             height={1280}
             alt="Vista previa del video de fabricación e instalación de puertas Elite Securitys"

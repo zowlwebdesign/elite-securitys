@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE } from "../data/site";
+import { getWhatsAppUrl, SITE } from "../data/site";
 import { getRouteSeo } from "../data/seo";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { trackEvent } from "../utils/analytics";
 import { BrandWordmark } from "../components/BrandMark";
+import { WhatsAppIcon } from "../components/FloatingContactButton";
 import { PageHero } from "../components/PageHero";
 import { QuoteForm } from "../components/QuoteForm";
 
@@ -96,14 +97,28 @@ export function ContactPage() {
               <p className="lab">Cobertura</p>
               <p>Bogotá, Chía, Zipaquirá y Cota, Cundinamarca.</p>
             </div>
-            <button
-              className="copy"
-              id="copyBtn"
-              type="button"
-              onClick={handleCopy}
-            >
-              {copyLabel}
-            </button>
+            <div className="cinfo-actions">
+              <a
+                className="wa-btn"
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("contact_whatsapp_click", { location: "contact_page" })
+                }
+              >
+                <WhatsAppIcon />
+                <span>Escribir por WhatsApp</span>
+              </a>
+              <button
+                className="copy"
+                id="copyBtn"
+                type="button"
+                onClick={handleCopy}
+              >
+                {copyLabel}
+              </button>
+            </div>
           </div>
 
           <QuoteForm preselectedService={state?.preselectedService} />

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE } from "../data/site";
+import { getWhatsAppUrl, SITE } from "../data/site";
 import { isServiceSlug, SERVICE_ORDER, SERVICES } from "../data/services";
 import { AppLink, useAppNavigation } from "../context/NavigationContext";
+import { trackEvent } from "../utils/analytics";
 import { BrandMark } from "./BrandMark";
 
 export function FullscreenMenu() {
@@ -176,14 +177,27 @@ export function FullscreenMenu() {
               {SITE.mail}
             </a>
           </div>
+          <div style={{ "--i": 5 } as CSSProperties}>
+            <p className="lab">WhatsApp</p>
+            <a
+              className="big"
+              style={{ fontSize: "1.15rem" }}
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("contact_whatsapp_click", { location: "menu" })}
+            >
+              Escribir por WhatsApp →
+            </a>
+          </div>
           <AppLink
             className="btn white m-cta"
             to="/contacto"
-            style={{ "--i": 5 } as CSSProperties}
+            style={{ "--i": 6 } as CSSProperties}
           >
             Solicitar cotización
           </AppLink>
-          <p className="m-hint" style={{ "--i": 6 } as CSSProperties}>
+          <p className="m-hint" style={{ "--i": 7 } as CSSProperties}>
             {SITE.coverageText}
           </p>
         </aside>

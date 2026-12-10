@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { AppLink } from "../context/NavigationContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { buildWebpSrcSet } from "../utils/media";
 import { HeroCanvas } from "./HeroCanvas";
 
 interface HeroSlide {
@@ -14,26 +15,26 @@ interface HeroSlide {
 const HERO_GRID_IMAGES = [
   {
     src: "/images/img/puerta-seguridad-instalada-cedro.webp",
-    width: 1080,
-    height: 1920,
+    width: 960,
+    height: 1707,
     alt: "Puerta de seguridad en acabado cedro",
   },
   {
     src: "/images/img/puerta-seguridad-instalada-miel.webp",
-    width: 1080,
-    height: 1756,
+    width: 960,
+    height: 1561,
     alt: "Puerta de seguridad en acabado miel",
   },
   {
     src: "/images/img/puerta-seguridad-instalada-roble-claro-a.webp",
-    width: 1080,
-    height: 1440,
+    width: 960,
+    height: 1280,
     alt: "Puerta de seguridad en acabado roble claro",
   },
   {
     src: "/images/img/puerta-seguridad-instalada-wengue.webp",
-    width: 1080,
-    height: 1435,
+    width: 960,
+    height: 1276,
     alt: "Puerta de seguridad en acabado wengue",
   },
 ];
@@ -67,6 +68,7 @@ const HERO_SLIDES: HeroSlide[] = [
 
 export function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -87,19 +89,47 @@ export function HeroSection() {
   const prev = () => setActive((i) => (i - 1 + total) % total);
   const next = () => setActive((i) => (i + 1) % total);
 
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button > 0 || (e.target as Element).closest("a, button")) return;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+
   return (
-    <div className="hero dark hero-monument" id="hero" ref={heroRef}>
+    <div
+      className="hero dark hero-monument"
+      id="hero"
+      ref={heroRef}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        swipeStartRef.current = null;
+      }}
+    >
       <div className="hero-bg-grid" aria-hidden="true">
         {HERO_GRID_IMAGES.map((img, idx) => (
           <div key={img.src} className="hero-bg-cell">
             <img
               src={img.src}
+              srcSet={buildWebpSrcSet(img.src, img.width)}
+              sizes="(min-width: 860px) 25vw, 50vw"
               width={img.width}
               height={img.height}
               alt=""
               loading="eager"
               decoding="async"
-              fetchPriority={idx === 0 ? "high" : "auto"}
+              fetchPriority={idx === 0 ? "high" : "low"}
             />
           </div>
         ))}

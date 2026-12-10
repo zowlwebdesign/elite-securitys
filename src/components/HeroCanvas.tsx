@@ -43,8 +43,8 @@ export function HeroCanvas({
       RIBBONS.forEach((r) => {
         const g = ctx.createLinearGradient(0, 0, W, 0);
         g.addColorStop(0, "rgba(7,157,214,0)");
-        g.addColorStop(0.3, `rgba(7,157,214,${r.k ? 0.46 : 0.28})`);
-        g.addColorStop(0.65, `rgba(76,195,240,${r.k ? 0.3 : 0.42})`);
+        g.addColorStop(0.3, `rgba(7,157,214,${r.k ? 0.24 : 0.16})`);
+        g.addColorStop(0.65, `rgba(76,195,240,${r.k ? 0.18 : 0.24})`);
         g.addColorStop(1, "rgba(8,43,85,0)");
         ctx.fillStyle = g;
         ctx.beginPath();

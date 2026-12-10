@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { SITE } from "../data/site";
 import { FEATURED_PROJECTS } from "../data/services";
 import { getRouteSeo } from "../data/seo";
@@ -24,10 +24,23 @@ export function HomePage() {
   useDocumentMeta("/");
   const seo = getRouteSeo("/");
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const [mapNear, setMapNear] = useState(false);
+  const mapWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
+    const el = mapWrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMapNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const projectItems = useMemo<ProjectShowcaseItem[]>(
@@ -113,8 +126,8 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="cov-map-wrap">
-            {mounted ? (
+          <div className="cov-map-wrap" ref={mapWrapRef}>
+            {mapNear ? (
               <Suspense
                 fallback={
                   <div className="cov-map-frame cov-map-loading">

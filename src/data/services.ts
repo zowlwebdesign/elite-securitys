@@ -55,9 +55,10 @@ export const SERVICE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     description:
       "Fabricación a medida con estructura metálica reforzada, cerraduras multipunto y acabados en cedro, miel, roble claro o wengue.",
     image: "/images/img/puerta-seguridad-instalada-cedro.webp",
-    width: 1080,
-    height: 1920,
-    imageAlt: "Puerta de seguridad instalada con acabado en madera cedro y cerradura multipunto",
+    width: 960,
+    height: 1707,
+    imageAlt:
+      "Puerta de seguridad instalada con acabado en madera cedro y cerradura multipunto",
     to: "/puertas-de-seguridad",
   },
   {
@@ -66,6 +67,11 @@ export const SERVICE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     short: "Electricidad",
     description:
       "Servicios eléctricos para viviendas en Bogotá y municipios cercanos, con alcance definido y validación técnica.",
+    image: "/images/img/electricidad-residencial-provisional.webp",
+    width: 864,
+    height: 1152,
+    imageAlt:
+      "Tablero eléctrico residencial organizado con protecciones y cableado limpio (imagen provisional)",
     to: "/electricidad-residencial",
   },
   {
@@ -74,6 +80,11 @@ export const SERVICE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     short: "Paneles solares",
     description:
       "Asesoría y soluciones solares para su inmueble, desde la revisión técnica hasta una cotización clara.",
+    image: "/images/img/paneles-solares-provisional.webp",
+    width: 864,
+    height: 1152,
+    imageAlt:
+      "Sistema de paneles solares instalado sobre cubierta residencial inclinada (imagen provisional)",
     to: "/paneles-solares",
   },
 ];
@@ -83,16 +94,16 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     title: "Puerta en acabado Cedro",
     category: "Puerta instalada",
     image: "/images/img/puerta-seguridad-instalada-cedro.webp",
-    width: 1080,
-    height: 1920,
+    width: 960,
+    height: 1707,
     alt: "Puerta de seguridad instalada en acabado madera cedro",
   },
   {
     title: "Puerta en acabado Wengue",
     category: "Puerta instalada",
     image: "/images/img/puerta-seguridad-instalada-wengue.webp",
-    width: 1080,
-    height: 1435,
+    width: 960,
+    height: 1276,
     alt: "Puerta de seguridad instalada en acabado madera wengue oscura",
   },
   {
@@ -108,18 +119,27 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     category: "Video de taller",
     video: "/images/video/fabricacion-estructura-puerta-a.mp4",
     poster: "/images/video/fabricacion-estructura-puerta-a.webp",
+    width: 720,
+    height: 1280,
+    alt: "Video de fabricación de estructura metálica para puerta de seguridad",
   },
   {
     title: "Instalación de marco",
     category: "Video en obra",
     video: "/images/video/instalacion-marco-b.mp4",
     poster: "/images/video/instalacion-marco-b.webp",
+    width: 720,
+    height: 1280,
+    alt: "Video de instalación del marco metálico de puerta de seguridad",
   },
   {
     title: "Acabado de hoja",
     category: "Video de detalle",
     video: "/images/video/puerta-hoja-acabado.mp4",
     poster: "/images/video/puerta-hoja-acabado.webp",
+    width: 720,
+    height: 1280,
+    alt: "Video de detalle y acabado de hoja de puerta de seguridad",
   },
 ];
 
@@ -164,32 +184,32 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
         title: "Acabado Cedro",
         category: "Puerta instalada",
         image: "/images/img/puerta-seguridad-instalada-cedro.webp",
-        width: 1080,
-        height: 1920,
+        width: 960,
+        height: 1707,
         alt: "Puerta de seguridad instalada en tono cedro",
       },
       {
         title: "Acabado Miel",
         category: "Puerta instalada",
         image: "/images/img/puerta-seguridad-instalada-miel.webp",
-        width: 1080,
-        height: 1756,
+        width: 960,
+        height: 1561,
         alt: "Puerta de seguridad instalada en tono miel",
       },
       {
         title: "Acabado Roble claro",
         category: "Puerta instalada",
         image: "/images/img/puerta-seguridad-instalada-roble-claro-a.webp",
-        width: 1080,
-        height: 1440,
+        width: 960,
+        height: 1280,
         alt: "Puerta de seguridad instalada en tono roble claro",
       },
       {
         title: "Acabado Wengue",
         category: "Puerta instalada",
         image: "/images/img/puerta-seguridad-instalada-wengue.webp",
-        width: 1080,
-        height: 1435,
+        width: 960,
+        height: 1276,
         alt: "Puerta de seguridad instalada en tono wengue",
       },
       {
@@ -205,18 +225,27 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
         category: "Video de fabricación",
         video: "/images/video/fabricacion-estructura-puerta-a.mp4",
         poster: "/images/video/fabricacion-estructura-puerta-a.webp",
+        width: 720,
+        height: 1280,
+        alt: "Video de estructura metálica en taller",
       },
       {
         title: "Perforaciones de cerradura",
         category: "Video de fabricación",
         video: "/images/video/puerta-perforaciones-cerradura.mp4",
         poster: "/images/video/puerta-perforaciones-cerradura.webp",
+        width: 720,
+        height: 1280,
+        alt: "Video de perforaciones para cerradura multipunto",
       },
       {
         title: "Instalación de marco",
         category: "Video en obra",
         video: "/images/video/instalacion-marco-b.mp4",
         poster: "/images/video/instalacion-marco-b.webp",
+        width: 720,
+        height: 1280,
+        alt: "Video de instalación de marco de seguridad",
       },
     ],
   },
@@ -228,6 +257,9 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
     d: "Servicios de electricidad residencial en Bogotá, Chía, Zipaquirá y Cota. Alcance definido, atención en vivienda y cotización directa con Elite Securitys.",
     s: "Servicios eléctricos para viviendas en Bogotá y municipios cercanos.",
     w: "Describimos los servicios eléctricos residenciales que ofrece Elite Securitys, su alcance, los tipos de intervención y las zonas de atención. La lista final de servicios, condiciones y certificaciones o matrículas la valida la empresa antes de publicarse.",
+    image: "/images/img/electricidad-residencial-provisional.webp",
+    imageAlt:
+      "Tablero eléctrico residencial organizado con protecciones (imagen provisional)",
     inc: [
       "Servicios eléctricos para vivienda",
       "Alcance y tipos de intervención",
@@ -244,7 +276,16 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
       "Municipio y tipo de vivienda",
       "Fotografías de la instalación actual, si las tiene",
     ],
-    gallery: [],
+    gallery: [
+      {
+        title: "Tablero eléctrico residencial",
+        category: "Imagen provisional",
+        image: "/images/img/electricidad-residencial-provisional.webp",
+        width: 864,
+        height: 1152,
+        alt: "Tablero eléctrico residencial organizado con interruptores (imagen provisional)",
+      },
+    ],
   },
   "paneles-solares": {
     slug: "paneles-solares",
@@ -254,6 +295,9 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
     d: "Asesoría y soluciones de paneles solares para hogares y negocios en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
     s: "Asesoría y soluciones solares, desde la consulta hasta la cotización.",
     w: "Explicamos las soluciones solares que Elite Securitys comercializa o instala, sus aplicaciones y el proceso de asesoría y cotización. Marcas, capacidades, garantías y estimaciones de ahorro se incorporan solo con información confirmada; no se prometen ahorros específicos.",
+    image: "/images/img/paneles-solares-provisional.webp",
+    imageAlt:
+      "Paneles solares monocristalinos montados en cubierta residencial (imagen provisional)",
     inc: [
       "Soluciones solares y sus aplicaciones",
       "Proceso de asesoría y cotización",
@@ -269,7 +313,16 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
       "Consumo aproximado, si lo conoce",
       "Fotografías de la cubierta, si las tiene",
     ],
-    gallery: [],
+    gallery: [
+      {
+        title: "Cubierta con paneles solares",
+        category: "Imagen provisional",
+        image: "/images/img/paneles-solares-provisional.webp",
+        width: 864,
+        height: 1152,
+        alt: "Paneles solares sobre techo residencial inclinado (imagen provisional)",
+      },
+    ],
   },
 };
 
