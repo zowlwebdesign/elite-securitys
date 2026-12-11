@@ -188,9 +188,8 @@ export function QuoteForm({ preselectedService = "" }: QuoteFormProps) {
           onChange={(e) => setOk(e.target.checked)}
         />
         <span>
-          Autorizo el tratamiento de mis datos personales para gestionar esta
-          solicitud, conforme a la política de privacidad (por aprobar por la
-          empresa). *
+          Autorizo a Elite Securitys el tratamiento de mis datos personales para
+          gestionar esta solicitud, conforme a su política de privacidad. *
         </span>
       </label>
 

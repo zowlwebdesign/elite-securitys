@@ -1,12 +1,18 @@
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({
+  className,
+  decorative = false,
+}: {
+  className?: string;
+  decorative?: boolean;
+}) {
   return (
     <img
       src="/images/logo.webp"
       width={512}
       height={516}
       className={className}
-      alt=""
-      aria-hidden="true"
+      alt={decorative ? "" : "Elite Securitys"}
+      aria-hidden={decorative || undefined}
       decoding="async"
     />
   );
@@ -33,7 +39,7 @@ export function BrandWordmark({
 export function CardShapeBackdrop() {
   return (
     <div className="shapewrap">
-      <BrandMark />
+      <BrandMark decorative />
     </div>
   );
 }

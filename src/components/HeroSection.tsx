@@ -42,8 +42,8 @@ const HERO_GRID_IMAGES = [
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "elite",
-    topText: "SEGURIDAD Y ENERGÍA",
-    mainText: "PARA SU HOGAR",
+    topText: "Puertas de seguridad, electricidad y paneles solares",
+    mainText: "Elite Securitys",
     subtitle:
       "Puertas de seguridad, electricidad residencial y paneles solares en Bogotá y Cundinamarca.",
     focusCol: 0,
@@ -139,8 +139,17 @@ export function HeroSection() {
 
       <div className="wrap hero-monument-in">
         <div className="hero-type" key={slide.id}>
-          <p className="hero-kicker">{slide.topText}</p>
-          <h1 className="hero-display">{slide.mainText}</h1>
+          {slide.id === "elite" ? (
+            <h1 className="hero-display-stack">
+              <span className="hero-display">Elite Securitys</span>
+              <span className="hero-kicker">{slide.topText}</span>
+            </h1>
+          ) : (
+            <>
+              <p className="hero-kicker">{slide.topText}</p>
+              <h1 className="hero-display">{slide.mainText}</h1>
+            </>
+          )}
         </div>
       </div>
 

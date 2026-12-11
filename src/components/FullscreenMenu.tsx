@@ -44,7 +44,7 @@ export function FullscreenMenu() {
       <div className="m-red" />
       <div className="m-black">
         <div className="m-deco">
-          <BrandMark />
+          <BrandMark decorative />
         </div>
       </div>
       <div className="m-body">

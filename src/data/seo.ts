@@ -5,7 +5,7 @@ const rawSiteUrl =
   (typeof import.meta !== "undefined" &&
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
       ?.VITE_SITE_URL) ||
-  "https://elitesecuritys.com";
+  "https://elitesecuritys.co";
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 export const OG_IMAGE_PATH = "/images/og-elite-securitys.jpg";
@@ -55,7 +55,7 @@ export const HOME_FAQS: FaqItem[] = [
 export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   "/": {
     path: "/",
-    title: "Puertas de Seguridad en Bogotá y Chía | Elite Securitys",
+    title: "Elite Securitys | Puertas de Seguridad, Electricidad y Solar",
     description:
       "Fabricación de puertas de seguridad, cerraduras multipunto, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Cotice hoy!",
     breadcrumbs: [{ label: "Inicio", to: "/" }],
@@ -176,9 +176,13 @@ export function buildJsonLdGraph(meta: RouteSeoMeta, baseUrl = SITE_URL) {
     {
       "@type": "LocalBusiness",
       "@id": `${cleanBase}/#organization`,
-      name: SITE.name,
-      url: `${cleanBase}/`,
-      logo: `${cleanBase}/images/logo.webp`,
+      name: "Elite Securitys",
+      url: cleanBase,
+      logo: `${cleanBase}/logo.png`,
+      sameAs: [
+        "https://www.instagram.com/elitesecuritys",
+        "https://www.facebook.com/elitesecuritys",
+      ],
       image: ogImageUrl,
       telephone: "+57 315 583 2727",
       email: SITE.mail,

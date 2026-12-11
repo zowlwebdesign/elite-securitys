@@ -1,6 +1,5 @@
 export const SITE = {
   name: "Elite Securitys",
-  brandUpper: "ELITE SECURITYS",
   mail: "elitesecurty@gmail.com",
   phone: "315 583 2727",
   phoneHref: "tel:+573155832727",
@@ -10,9 +9,9 @@ export const SITE = {
   coverage: ["Bogotá", "Chía", "Zipaquirá", "Cota"] as const,
   coverageText: "Bogotá · Chía · Zipaquirá · Cota",
   defaultTitle:
-    "Elite Securitys | Puertas de seguridad, electricidad y paneles solares en Bogotá",
+    "Elite Securitys | Puertas de Seguridad, Electricidad y Solar",
   defaultDescription:
-    "Fabricación de puertas de seguridad, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. Solicite su cotización.",
+    "Fabricación de puertas de seguridad, cerraduras multipunto, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Cotice hoy!",
 } as const;
 
 export function getWhatsAppUrl(message: string = SITE.whatsappMessage): string {

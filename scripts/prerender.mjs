@@ -8,7 +8,7 @@ const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 const publicDir = path.join(rootDir, "public");
 
-const siteUrl = (process.env.VITE_SITE_URL || "https://elitesecuritys.com").replace(
+const siteUrl = (process.env.VITE_SITE_URL || "https://elitesecuritys.co").replace(
   /\/+$/,
   ""
 );
@@ -41,14 +41,18 @@ for (const route of PRERENDER_ROUTES) {
     .replace("<!--SEO_HEAD-->", headTags)
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-  const outPath =
-    route === "/"
-      ? path.join(distDir, "index.html")
-      : path.join(distDir, route.slice(1), "index.html");
-
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, html, "utf-8");
-  console.log(`Prerendered: ${route} -> ${path.relative(rootDir, outPath)}`);
+  if (route === "/") {
+    fs.writeFileSync(path.join(distDir, "index.html"), html, "utf-8");
+    console.log(`Prerendered: ${route} -> dist/index.html`);
+  } else {
+    const slug = route.slice(1);
+    const dirOut = path.join(distDir, slug, "index.html");
+    const fileOut = path.join(distDir, `${slug}.html`);
+    fs.mkdirSync(path.dirname(dirOut), { recursive: true });
+    fs.writeFileSync(dirOut, html, "utf-8");
+    fs.writeFileSync(fileOut, html, "utf-8");
+    console.log(`Prerendered: ${route} -> dist/${slug}.html & dist/${slug}/index.html`);
+  }
 }
 
 // Generate sitemap.xml

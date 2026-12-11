@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://elitesecuritys.com/sitemap.xml
+Sitemap: https://elitesecuritys.co/sitemap.xml

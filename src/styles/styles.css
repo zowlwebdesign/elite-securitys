@@ -3900,6 +3900,13 @@ html {
   animation: fadeUp .85s var(--ease) both
 }
 
+.hero-display-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5vw, 18px);
+  margin: 0
+}
+
 .hero-kicker {
   font-size: clamp(1rem, 3.8vw, 3.2rem);
   font-weight: 300;
