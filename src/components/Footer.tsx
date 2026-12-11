@@ -91,8 +91,17 @@ export function Footer({ footerRef }: { footerRef: RefObject<HTMLElement | null>
         </div>
 
         <div className="fbot">
-          <span>© 2026 {SITE.name}. Todos los derechos reservados.</span>
-          <span>Sitio diseñado por Zowl Web Design</span>
+          <span>© 2027 {SITE.name}. Todos los derechos reservados.</span>
+          <span>
+            Sitio diseñado por{" "}
+            <a
+              href="https://zowlwebdesign.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Zowl Web Design
+            </a>
+          </span>
         </div>
       </div>
     </footer>
