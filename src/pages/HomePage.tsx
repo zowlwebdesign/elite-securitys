@@ -72,10 +72,9 @@ export function HomePage() {
       <section className="sec dark svring-sec">
         <div className="wrap">
           <div className="sec-head sym rv">
-            <h2 className="h2">Tres líneas, un mismo compromiso</h2>
+            <h2 className="h2">Dos líneas, un mismo compromiso</h2>
             <p className="lead">
-              Puertas de seguridad, electricidad residencial y soluciones con
-              paneles solares.
+              Puertas de seguridad a medida y soluciones con paneles solares.
             </p>
           </div>
         </div>

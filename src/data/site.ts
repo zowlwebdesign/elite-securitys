@@ -8,10 +8,9 @@ export const SITE = {
     "Hola Elite Securitys, me gustaría solicitar información y una cotización.",
   coverage: ["Bogotá", "Chía", "Zipaquirá", "Cota"] as const,
   coverageText: "Bogotá · Chía · Zipaquirá · Cota",
-  defaultTitle:
-    "Elite Securitys | Puertas de Seguridad, Electricidad y Solar",
+  defaultTitle: "Elite Securitys | Puertas de Seguridad y Paneles Solares",
   defaultDescription:
-    "Fabricación de puertas de seguridad, cerraduras multipunto, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Cotice hoy!",
+    "Fabricación de puertas de seguridad, cerraduras multipunto y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
 } as const;
 
 export function getWhatsAppUrl(message: string = SITE.whatsappMessage): string {
@@ -32,9 +31,9 @@ export interface NavItem {
 }
 
 export const NAV_LINKS: NavItem[] = [
-  { to: "/", label: "Inicio", subtitle: "Seguridad, energía y confianza" },
+  { to: "/", label: "Inicio", subtitle: "Seguridad, energía solar y confianza" },
   { to: "/quienes-somos", label: "Quiénes somos", subtitle: "La empresa y su enfoque" },
-  { to: "/servicios", label: "Servicios", subtitle: "Tres líneas de trabajo" },
+  { to: "/servicios", label: "Servicios", subtitle: "Dos líneas de trabajo" },
   { to: "/contacto", label: "Contacto", subtitle: "Cotización en línea" },
 ];
 
@@ -48,7 +47,7 @@ export const FOOTER_NAV = [
 export const PILLARS = [
   {
     title: "Protección",
-    description: "Soluciones pensadas para el cuidado de su hogar.",
+    description: "Puertas de seguridad pensadas para el cuidado de su hogar.",
   },
   {
     title: "Confianza",

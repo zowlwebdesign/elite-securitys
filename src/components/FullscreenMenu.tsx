@@ -82,7 +82,7 @@ export function FullscreenMenu() {
                 aria-current={isServiceRoute ? "page" : undefined}
               >
                 <span className="m-t">Servicios</span>
-                <small>Tres líneas de trabajo</small>
+                <small>Dos líneas de trabajo</small>
               </AppLink>
               <button
                 className="m-tog"

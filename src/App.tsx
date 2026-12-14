@@ -64,6 +64,10 @@ function AppShell() {
                 element={<ServiceDetailPage slug={slug} />}
               />
             ))}
+            <Route
+              path="/electricidad-residencial"
+              element={<Navigate to="/servicios" replace />}
+            />
             <Route path="*" element={<FallbackRedirect />} />
           </Routes>
         </main>

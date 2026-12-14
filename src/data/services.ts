@@ -1,7 +1,4 @@
-export type ServiceSlug =
-  | "puertas-de-seguridad"
-  | "electricidad-residencial"
-  | "paneles-solares";
+export type ServiceSlug = "puertas-de-seguridad" | "paneles-solares";
 
 export interface ServiceWhy {
   t: string;
@@ -62,29 +59,16 @@ export const SERVICE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     to: "/puertas-de-seguridad",
   },
   {
-    id: "electricidad-residencial",
-    title: "Electricidad residencial",
-    short: "Electricidad",
-    description:
-      "Servicios eléctricos para viviendas en Bogotá y municipios cercanos, con alcance definido y validación técnica.",
-    image: "/images/img/electricidad-residencial-provisional.webp",
-    width: 864,
-    height: 1152,
-    imageAlt:
-      "Tablero eléctrico residencial organizado con protecciones y cableado limpio (imagen provisional)",
-    to: "/electricidad-residencial",
-  },
-  {
     id: "paneles-solares",
     title: "Paneles solares",
     short: "Paneles solares",
     description:
-      "Asesoría y soluciones solares para su inmueble, desde la revisión técnica hasta una cotización clara.",
-    image: "/images/img/paneles-solares-provisional.webp",
-    width: 864,
-    height: 1152,
+      "Asesoría e instalación de sistemas solares fotovoltaicos con inversores y tableros de protección para hogares y negocios.",
+    image: "/images/Solar/solar-1.webp",
+    width: 960,
+    height: 1707,
     imageAlt:
-      "Sistema de paneles solares instalado sobre cubierta residencial inclinada (imagen provisional)",
+      "Sistema de paneles solares con inversor instalado sobre cubierta en Cundinamarca",
     to: "/paneles-solares",
   },
 ];
@@ -99,6 +83,14 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     alt: "Puerta de seguridad instalada en acabado madera cedro",
   },
   {
+    title: "Sistema solar en terraza",
+    category: "Paneles solares",
+    image: "/images/Solar/solar-1.webp",
+    width: 960,
+    height: 1707,
+    alt: "Paneles solares e inversor instalados en cubierta residencial",
+  },
+  {
     title: "Puerta en acabado Wengue",
     category: "Puerta instalada",
     image: "/images/img/puerta-seguridad-instalada-wengue.webp",
@@ -107,12 +99,12 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     alt: "Puerta de seguridad instalada en acabado madera wengue oscura",
   },
   {
-    title: "Cerradura multipunto",
-    category: "Sistema de cierre",
-    image: "/images/img/cerradura-multipunto-c.webp",
-    width: 900,
-    height: 1378,
-    alt: "Cerradura multipunto de alta seguridad con pasadores de acero",
+    title: "Inversor y protecciones",
+    category: "Paneles solares",
+    image: "/images/Solar/solar-5.webp",
+    width: 960,
+    height: 1707,
+    alt: "Instalación de inversor solar y tablero de protecciones eléctricas",
   },
   {
     title: "Fabricación de estructura",
@@ -131,15 +123,6 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     width: 720,
     height: 1280,
     alt: "Video de instalación del marco metálico de puerta de seguridad",
-  },
-  {
-    title: "Acabado de hoja",
-    category: "Video de detalle",
-    video: "/images/video/puerta-hoja-acabado.mp4",
-    poster: "/images/video/puerta-hoja-acabado.webp",
-    width: 720,
-    height: 1280,
-    alt: "Video de detalle y acabado de hoja de puerta de seguridad",
   },
 ];
 
@@ -249,59 +232,21 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
       },
     ],
   },
-  "electricidad-residencial": {
-    slug: "electricidad-residencial",
-    n: "Electricidad residencial",
-    short: "Electricidad",
-    t: "Electricidad Residencial en Bogotá",
-    d: "Servicios de electricidad residencial en Bogotá, Chía, Zipaquirá y Cota. Alcance definido, atención en vivienda y cotización directa con Elite Securitys.",
-    s: "Servicios eléctricos para viviendas en Bogotá y municipios cercanos.",
-    w: "Describimos los servicios eléctricos residenciales que ofrece Elite Securitys, su alcance, los tipos de intervención y las zonas de atención. La lista final de servicios, condiciones y certificaciones o matrículas la valida la empresa antes de publicarse.",
-    image: "/images/img/electricidad-residencial-provisional.webp",
-    imageAlt:
-      "Tablero eléctrico residencial organizado con protecciones (imagen provisional)",
-    inc: [
-      "Servicios eléctricos para vivienda",
-      "Alcance y tipos de intervención",
-      "Zonas de atención: Bogotá, Chía, Zipaquirá y Cota",
-      "Certificaciones o matrículas: se publican una vez validadas",
-    ],
-    why: [
-      { t: "Alcance definido", d: "Cada servicio se explica con su alcance real." },
-      { t: "Cobertura local", d: "Atención en Bogotá y municipios de Cundinamarca." },
-      { t: "Validación previa", d: "Nada se publica sin aprobación de la empresa." },
-    ],
-    rec: [
-      "Tipo de trabajo que necesita",
-      "Municipio y tipo de vivienda",
-      "Fotografías de la instalación actual, si las tiene",
-    ],
-    gallery: [
-      {
-        title: "Tablero eléctrico residencial",
-        category: "Imagen provisional",
-        image: "/images/img/electricidad-residencial-provisional.webp",
-        width: 864,
-        height: 1152,
-        alt: "Tablero eléctrico residencial organizado con interruptores (imagen provisional)",
-      },
-    ],
-  },
   "paneles-solares": {
     slug: "paneles-solares",
     n: "Paneles solares",
     short: "Paneles solares",
     t: "Soluciones de Paneles Solares en Bogotá",
     d: "Asesoría y soluciones de paneles solares para hogares y negocios en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
-    s: "Asesoría y soluciones solares, desde la consulta hasta la cotización.",
-    w: "Explicamos las soluciones solares que Elite Securitys comercializa o instala, sus aplicaciones y el proceso de asesoría y cotización. Marcas, capacidades, garantías y estimaciones de ahorro se incorporan solo con información confirmada; no se prometen ahorros específicos.",
-    image: "/images/img/paneles-solares-provisional.webp",
-    imageAlt:
-      "Paneles solares monocristalinos montados en cubierta residencial (imagen provisional)",
+    s: "Asesoría e instalación de sistemas solares, desde la revisión técnica hasta la entrega.",
+    w: "Diseñamos y ejecutamos soluciones de paneles solares para viviendas y negocios en Bogotá, Chía, Zipaquirá y Cota, integrando paneles fotovoltaicos, inversores y tableros de protección. Cada proyecto se cotiza por escrito según las condiciones reales de la cubierta y la información técnica confirmada.",
+    image: "/images/Solar/solar-1.webp",
+    imageAlt: "Sistema de paneles solares con inversor instalado en cubierta",
     inc: [
-      "Soluciones solares y sus aplicaciones",
-      "Proceso de asesoría y cotización",
-      "Marcas, capacidades y garantías: solo con información confirmada",
+      "Asesoría técnica y evaluación del espacio disponible",
+      "Montaje de paneles solares sobre cubierta plana o inclinada",
+      "Instalación de inversores y tableros de protección solar",
+      "Cotización por escrito con alcance e información confirmada",
     ],
     why: [
       { t: "Asesoría primero", d: "Revisamos su necesidad antes de proponer." },
@@ -315,12 +260,36 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
     ],
     gallery: [
       {
-        title: "Cubierta con paneles solares",
-        category: "Imagen provisional",
-        image: "/images/img/paneles-solares-provisional.webp",
-        width: 864,
-        height: 1152,
-        alt: "Paneles solares sobre techo residencial inclinado (imagen provisional)",
+        title: "Sistema solar en terraza",
+        category: "Instalación completa",
+        image: "/images/Solar/solar-1.webp",
+        width: 960,
+        height: 1707,
+        alt: "Arreglo de paneles solares e inversor montado sobre terraza",
+      },
+      {
+        title: "Arreglo fotovoltaico",
+        category: "Paneles solares",
+        image: "/images/Solar/solar-3.webp",
+        width: 960,
+        height: 1707,
+        alt: "Vista superior de paneles solares instalados en cubierta",
+      },
+      {
+        title: "Inversor y tablero",
+        category: "Conexión y protección",
+        image: "/images/Solar/solar-5.webp",
+        width: 960,
+        height: 1707,
+        alt: "Instalación de inversor solar y tablero de protecciones",
+      },
+      {
+        title: "Proyecto residencial",
+        category: "Cobertura Sabana Norte",
+        image: "/images/Solar/solar-6.webp",
+        width: 960,
+        height: 1707,
+        alt: "Paneles solares en terraza residencial con vista a los cerros",
       },
     ],
   },
@@ -328,7 +297,6 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
 
 export const SERVICE_ORDER: ServiceSlug[] = [
   "puertas-de-seguridad",
-  "electricidad-residencial",
   "paneles-solares",
 ];
 

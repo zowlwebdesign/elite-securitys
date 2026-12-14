@@ -134,14 +134,28 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
         >
           <div className="wrap">
             <div className="pn">
-              <AppLink to={`/${prevSlug}`}>
-                <small>← Anterior</small>
-                <span>{SERVICES[prevSlug].n}</span>
-              </AppLink>
-              <AppLink to={`/${nextSlug}`}>
-                <small>Siguiente →</small>
-                <span>{SERVICES[nextSlug].n}</span>
-              </AppLink>
+              {idx > 0 ? (
+                <AppLink to={`/${prevSlug}`}>
+                  <small>← Anterior</small>
+                  <span>{SERVICES[prevSlug].n}</span>
+                </AppLink>
+              ) : (
+                <AppLink to="/servicios">
+                  <small>← Catálogo</small>
+                  <span>Todos los servicios</span>
+                </AppLink>
+              )}
+              {idx < SERVICE_ORDER.length - 1 ? (
+                <AppLink to={`/${nextSlug}`}>
+                  <small>Siguiente →</small>
+                  <span>{SERVICES[nextSlug].n}</span>
+                </AppLink>
+              ) : (
+                <AppLink to="/contacto" preselectedService={service.n}>
+                  <small>Cotizar →</small>
+                  <span>Solicitar cotización</span>
+                </AppLink>
+              )}
             </div>
           </div>
         </section>

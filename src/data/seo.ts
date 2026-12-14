@@ -48,24 +48,24 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "¿Qué otros servicios ofrece Elite Securitys?",
     answer:
-      "Además de la fabricación e instalación de puertas de seguridad, ofrecemos servicios de electricidad residencial y asesoría en soluciones con paneles solares.",
+      "Además de la fabricación e instalación de puertas de seguridad, ofrecemos asesoría e instalación de soluciones con paneles solares para viviendas y negocios.",
   },
 ];
 
 export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   "/": {
     path: "/",
-    title: "Elite Securitys | Puertas de Seguridad, Electricidad y Solar",
+    title: "Elite Securitys | Puertas de Seguridad y Paneles Solares",
     description:
-      "Fabricación de puertas de seguridad, cerraduras multipunto, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Cotice hoy!",
+      "Fabricación de puertas de seguridad, cerraduras multipunto y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
     breadcrumbs: [{ label: "Inicio", to: "/" }],
     faqs: HOME_FAQS,
   },
   "/servicios": {
     path: "/servicios",
-    title: "Servicios de Seguridad y Energía | Elite Securitys Bogotá",
+    title: "Servicios de Seguridad y Energía Solar | Elite Securitys",
     description:
-      "Explore nuestras líneas en puertas de seguridad a medida, electricidad residencial y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite cita!",
+      "Conozca nuestras dos líneas de trabajo: puertas de seguridad a medida y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Servicios", to: "/servicios" },
@@ -75,7 +75,7 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     path: "/quienes-somos",
     title: "Quiénes Somos | Fabricantes de Puertas | Elite Securitys",
     description:
-      "Conozca a Elite Securitys: fabricación directa de puertas de seguridad, electricidad residencial y soluciones solares en Bogotá y Sabana Norte.",
+      "Conozca a Elite Securitys: fabricación directa de puertas de seguridad y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota hoy.",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Quiénes somos", to: "/quienes-somos" },
@@ -83,9 +83,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   "/contacto": {
     path: "/contacto",
-    title: "Cotización Puertas de Seguridad Bogotá | Elite Securitys",
+    title: "Cotización Puertas y Paneles Solares | Elite Securitys",
     description:
-      "Solicite cotización en línea de puertas de seguridad, electricidad residencial o paneles solares en Bogotá, Chía, Zipaquirá y Cota. Atención directa.",
+      "Solicite cotización en línea de puertas de seguridad a medida o paneles solares en Bogotá, Chía, Zipaquirá y Cota. Atención directa con Elite Securitys.",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Contacto", to: "/contacto" },
@@ -112,25 +112,6 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
         question: "¿Incluyen cerradura multipunto e instalación?",
         answer:
           "Sí, realizamos el mecanizado de perforaciones, montaje del marco, instalación de cerradura multipunto y entrega en Bogotá, Chía, Zipaquirá y Cota.",
-      },
-    ],
-  },
-  "/electricidad-residencial": {
-    path: "/electricidad-residencial",
-    title: "Electricidad Residencial en Bogotá | Elite Securitys",
-    description:
-      "Servicios de electricidad residencial en Bogotá, Chía, Zipaquirá y Cota. Alcance definido, atención en vivienda y cotización directa con Elite Securitys.",
-    breadcrumbs: [
-      { label: "Inicio", to: "/" },
-      { label: "Servicios", to: "/servicios" },
-      { label: "Electricidad residencial", to: "/electricidad-residencial" },
-    ],
-    serviceSlug: "electricidad-residencial",
-    faqs: [
-      {
-        question: "¿Qué información necesito para cotizar un servicio eléctrico?",
-        answer:
-          "Indíquenos el tipo de trabajo que necesita, el municipio, el tipo de vivienda y, si es posible, fotografías de la instalación actual.",
       },
     ],
   },

@@ -14,7 +14,7 @@ export function AboutPage() {
       <PageHero
         breadcrumbs={seo.breadcrumbs}
         title={<BrandWordmark />}
-        lead="Empresa que fabrica puertas de seguridad, presta servicios de electricidad residencial y ofrece soluciones con paneles solares en Bogotá y municipios de Cundinamarca."
+        lead="Empresa que fabrica puertas de seguridad y ofrece soluciones con paneles solares en Bogotá y municipios de Cundinamarca."
       />
 
       <section className="sec light">

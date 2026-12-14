@@ -18,9 +18,6 @@ export function ServiceIcon({ slug }: { slug: ServiceSlug }) {
           <path d="M9 6h6M9 18h6" />
         </>
       )}
-      {slug === "electricidad-residencial" && (
-        <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
-      )}
       {slug === "paneles-solares" && (
         <>
           <circle cx="12" cy="12" r="4" />
