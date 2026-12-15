@@ -3,14 +3,16 @@ export const SITE = {
   mail: "elitesecurty@gmail.com",
   phone: "315 583 2727",
   phoneHref: "tel:+573155832727",
+  address: "Carrera 107B # 68C - 86",
+  fullAddress: "Carrera 107B # 68C - 86, Bogotá",
   whatsappNumber: "573155832727",
   whatsappMessage:
     "Hola Elite Securitys, me gustaría solicitar información y una cotización.",
   coverage: ["Bogotá", "Chía", "Zipaquirá", "Cota"] as const,
   coverageText: "Bogotá · Chía · Zipaquirá · Cota",
-  defaultTitle: "Elite Securitys | Puertas de Seguridad y Paneles Solares",
+  defaultTitle: "Elite Securitys | Puertas, Electricidad y Energía Solar",
   defaultDescription:
-    "Fabricación de puertas de seguridad, cerraduras multipunto y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
+    "Fabricación de puertas de seguridad, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización hoy!",
 } as const;
 
 export function getWhatsAppUrl(message: string = SITE.whatsappMessage): string {
@@ -19,9 +21,9 @@ export function getWhatsAppUrl(message: string = SITE.whatsappMessage): string {
 
 export const ROUTE_TITLES: Record<string, string> = {
   "/": SITE.defaultTitle,
-  "/servicios": "Servicios | Elite Securitys",
-  "/quienes-somos": "Quiénes somos | Elite Securitys",
-  "/contacto": "Contacto y cotización | Elite Securitys",
+  "/servicios": "Servicios de Seguridad, Eléctrico y Solar | Elite Securitys",
+  "/quienes-somos": "Quiénes Somos | Fabricantes e Instaladores | Elite Securitys",
+  "/contacto": "Cotización Puertas, Electricidad y Solar | Elite Securitys",
 };
 
 export interface NavItem {
@@ -31,9 +33,9 @@ export interface NavItem {
 }
 
 export const NAV_LINKS: NavItem[] = [
-  { to: "/", label: "Inicio", subtitle: "Seguridad, energía solar y confianza" },
+  { to: "/", label: "Inicio", subtitle: "Seguridad, energía y confianza" },
   { to: "/quienes-somos", label: "Quiénes somos", subtitle: "La empresa y su enfoque" },
-  { to: "/servicios", label: "Servicios", subtitle: "Dos líneas de trabajo" },
+  { to: "/servicios", label: "Servicios", subtitle: "Tres líneas de trabajo" },
   { to: "/contacto", label: "Contacto", subtitle: "Cotización en línea" },
 ];
 
@@ -47,7 +49,7 @@ export const FOOTER_NAV = [
 export const PILLARS = [
   {
     title: "Protección",
-    description: "Puertas de seguridad pensadas para el cuidado de su hogar.",
+    description: "Soluciones pensadas para el cuidado de su hogar.",
   },
   {
     title: "Confianza",

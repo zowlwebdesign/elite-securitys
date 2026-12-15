@@ -1,4 +1,7 @@
-export type ServiceSlug = "puertas-de-seguridad" | "paneles-solares";
+export type ServiceSlug =
+  | "puertas-de-seguridad"
+  | "servicios-electricos-residenciales"
+  | "energia-solar";
 
 export interface ServiceWhy {
   t: string;
@@ -24,6 +27,7 @@ export interface ServiceItem {
   d: string;
   s: string;
   w: string;
+  whatsappText: string;
   image?: string;
   imageAlt?: string;
   inc: string[];
@@ -59,48 +63,69 @@ export const SERVICE_SHOWCASE_SLIDES: ShowcaseSlide[] = [
     to: "/puertas-de-seguridad",
   },
   {
-    id: "paneles-solares",
-    title: "Paneles solares",
-    short: "Paneles solares",
+    id: "servicios-electricos-residenciales",
+    title: "Servicios eléctricos residenciales",
+    short: "Eléctricos",
     description:
-      "Asesoría e instalación de sistemas solares fotovoltaicos con inversores y tableros de protección para hogares y negocios.",
+      "Tableros de circuitos, totalizadores, protecciones e instalaciones eléctricas seguras para viviendas y conjuntos.",
+    image: "/images/electric/Electrics5.webp",
+    width: 1201,
+    height: 1600,
+    imageAlt:
+      "Totalizador eléctrico trifásico Schneider Electric de 80 A con barrajes de puesta a tierra",
+    to: "/servicios-electricos-residenciales",
+  },
+  {
+    id: "energia-solar",
+    title: "Energía solar",
+    short: "Energía solar",
+    description:
+      "Asesoría e instalación de paneles solares fotovoltaicos con inversores y tableros de protección para hogares y negocios.",
     image: "/images/Solar/solar-1.webp",
     width: 960,
     height: 1707,
     imageAlt:
       "Sistema de paneles solares con inversor instalado sobre cubierta en Cundinamarca",
-    to: "/paneles-solares",
+    to: "/energia-solar",
   },
 ];
 
 export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
   {
     title: "Puerta en acabado Cedro",
-    category: "Puerta instalada",
+    category: "Puertas de seguridad",
     image: "/images/img/puerta-seguridad-instalada-cedro.webp",
     width: 960,
     height: 1707,
     alt: "Puerta de seguridad instalada en acabado madera cedro",
   },
   {
+    title: "Tablero de 6 circuitos",
+    category: "Servicios eléctricos",
+    image: "/images/electric/electric-3.webp",
+    width: 960,
+    height: 1280,
+    alt: "Tablero eléctrico residencial con interruptores termomagnéticos",
+  },
+  {
     title: "Sistema solar en terraza",
-    category: "Paneles solares",
+    category: "Energía solar",
     image: "/images/Solar/solar-1.webp",
     width: 960,
     height: 1707,
     alt: "Paneles solares e inversor instalados en cubierta residencial",
   },
   {
-    title: "Puerta en acabado Wengue",
-    category: "Puerta instalada",
-    image: "/images/img/puerta-seguridad-instalada-wengue.webp",
-    width: 960,
-    height: 1276,
-    alt: "Puerta de seguridad instalada en acabado madera wengue oscura",
+    title: "Totalizador principal",
+    category: "Servicios eléctricos",
+    image: "/images/electric/Electrics5.webp",
+    width: 1201,
+    height: 1600,
+    alt: "Totalizador eléctrico trifásico Schneider Electric de 80 A con barrajes de puesta a tierra",
   },
   {
     title: "Inversor y protecciones",
-    category: "Paneles solares",
+    category: "Energía solar",
     image: "/images/Solar/solar-5.webp",
     width: 960,
     height: 1707,
@@ -115,15 +140,6 @@ export const FEATURED_PROJECTS: ServiceGalleryMedia[] = [
     height: 1280,
     alt: "Video de fabricación de estructura metálica para puerta de seguridad",
   },
-  {
-    title: "Instalación de marco",
-    category: "Video en obra",
-    video: "/images/video/instalacion-marco-b.mp4",
-    poster: "/images/video/instalacion-marco-b.webp",
-    width: 720,
-    height: 1280,
-    alt: "Video de instalación del marco metálico de puerta de seguridad",
-  },
 ];
 
 export const SERVICES: Record<ServiceSlug, ServiceItem> = {
@@ -135,6 +151,8 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
     d: "Fabricamos e instalamos puertas de seguridad en cedro, miel, roble y wengue con cerradura multipunto en Bogotá, Chía, Zipaquirá y Cota. ¡Cotice ahora!",
     s: "Fabricación de puertas de seguridad, cerraduras multipunto e instalación a medida.",
     w: "Fabricamos puertas de seguridad para viviendas y negocios en Bogotá, Chía, Zipaquirá y Cota. Trabajamos desde la estructura metálica interna y las perforaciones de precisión hasta los acabados en madera (cedro, miel, roble claro y wengue) y la instalación completa en obra.",
+    whatsappText:
+      "Hola Elite Securitys, me interesa cotizar una puerta de seguridad a medida.",
     image: "/images/img/puerta-seguridad-instalada-cedro.webp",
     imageAlt: "Puerta de seguridad Elite Securitys instalada en cedro",
     inc: [
@@ -232,16 +250,98 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
       },
     ],
   },
-  "paneles-solares": {
-    slug: "paneles-solares",
-    n: "Paneles solares",
-    short: "Paneles solares",
-    t: "Soluciones de Paneles Solares en Bogotá",
-    d: "Asesoría y soluciones de paneles solares para hogares y negocios en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
-    s: "Asesoría e instalación de sistemas solares, desde la revisión técnica hasta la entrega.",
-    w: "Diseñamos y ejecutamos soluciones de paneles solares para viviendas y negocios en Bogotá, Chía, Zipaquirá y Cota, integrando paneles fotovoltaicos, inversores y tableros de protección. Cada proyecto se cotiza por escrito según las condiciones reales de la cubierta y la información técnica confirmada.",
+  "servicios-electricos-residenciales": {
+    slug: "servicios-electricos-residenciales",
+    n: "Servicios eléctricos residenciales",
+    short: "Eléctricos",
+    t: "Servicios Eléctricos Residenciales Bogotá",
+    d: "Servicios eléctricos residenciales en Bogotá, Chía, Zipaquirá y Cota: tableros de circuitos, totalizadores e instalaciones seguras. ¡Cotice hoy!",
+    s: "Tableros de distribución, protecciones eléctricas e instalaciones residenciales.",
+    w: "Prestamos servicios eléctricos residenciales en Bogotá, Chía, Zipaquirá y Cota, incluyendo adecuación de tableros de circuitos, instalación de totalizadores y protecciones termomagnéticas para viviendas. Cada trabajo se revisa previamente para definir alcance y cotización por escrito.",
+    whatsappText:
+      "Hola Elite Securitys, me interesa cotizar un servicio eléctrico residencial.",
+    image: "/images/electric/Electrics5.webp",
+    imageAlt:
+      "Totalizador eléctrico trifásico Schneider Electric de 80 A con barrajes de puesta a tierra",
+    inc: [
+      "Adecuación e instalación de tableros de circuitos residenciales",
+      "Instalación y reemplazo de totalizadores e interruptores de protección",
+      "Revisión de acometidas, cableado y balanceo de cargas en vivienda",
+      "Atención directa en Bogotá, Chía, Zipaquirá y Cota",
+    ],
+    why: [
+      { t: "Alcance definido", d: "Cada intervención se cotiza con su alcance técnico claro." },
+      { t: "Protección real", d: "Componentes confiables y ordenados en cada tablero." },
+      { t: "Cobertura local", d: "Atención en Bogotá y municipios de Sabana Norte." },
+    ],
+    rec: [
+      "Tipo de trabajo eléctrico que necesita",
+      "Municipio y tipo de vivienda",
+      "Fotografías del tablero o instalación actual, si las tiene",
+    ],
+    gallery: [
+      {
+        title: "Totalizador Schneider 80 A",
+        category: "Protección general",
+        image: "/images/electric/Electrics5.webp",
+        width: 1201,
+        height: 1600,
+        alt: "Totalizador eléctrico trifásico Schneider Electric de 80 A con barrajes de puesta a tierra",
+      },
+      {
+        title: "Tablero de 6 circuitos",
+        category: "Distribución residencial",
+        image: "/images/electric/electric-3.webp",
+        width: 960,
+        height: 1280,
+        alt: "Tablero eléctrico residencial de seis circuitos con breakers termomagnéticos",
+      },
+      {
+        title: "Tablero multicircuito",
+        category: "Distribución residencial",
+        image: "/images/electric/electrics7.webp",
+        width: 899,
+        height: 1599,
+        alt: "Tablero eléctrico de distribución con múltiples circuitos y barraje de tierra",
+      },
+      {
+        title: "Totalizador 600 A y barraje",
+        category: "Acometida y fuerza",
+        image: "/images/electric/electrics.webp",
+        width: 1201,
+        height: 1600,
+        alt: "Gabinete eléctrico con totalizador principal de 600 A, barrajes de cobre e interruptores",
+      },
+      {
+        title: "Totalizador Legrand 125 A",
+        category: "Protección general",
+        image: "/images/electric/electics6.webp",
+        width: 899,
+        height: 1599,
+        alt: "Interruptor totalizador trifásico Legrand DRX 125 A en gabinete metálico",
+      },
+      {
+        title: "Medidores y protecciones",
+        category: "Medición y control",
+        image: "/images/electric/electrics2.webp",
+        width: 1201,
+        height: 1600,
+        alt: "Gabinete con medidores monofásico y trifásico con protecciones termomagnéticas",
+      },
+    ],
+  },
+  "energia-solar": {
+    slug: "energia-solar",
+    n: "Energía solar",
+    short: "Energía solar",
+    t: "Energía Solar y Paneles en Bogotá",
+    d: "Asesoría e instalación de energía solar y paneles fotovoltaicos en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
+    s: "Asesoría e instalación de paneles solares, inversores y sistemas fotovoltaicos.",
+    w: "Diseñamos y ejecutamos soluciones de energía solar para viviendas y negocios en Bogotá, Chía, Zipaquirá y Cota, integrando paneles fotovoltaicos, inversores y tableros de protección. Cada proyecto se cotiza por escrito según las condiciones reales de la cubierta y la información técnica confirmada.",
+    whatsappText:
+      "Hola Elite Securitys, me interesa cotizar un sistema de energía solar.",
     image: "/images/Solar/solar-1.webp",
-    imageAlt: "Sistema de paneles solares con inversor instalado en cubierta",
+    imageAlt: "Sistema de energía solar con paneles e inversor instalado en cubierta",
     inc: [
       "Asesoría técnica y evaluación del espacio disponible",
       "Montaje de paneles solares sobre cubierta plana o inclinada",
@@ -297,7 +397,8 @@ export const SERVICES: Record<ServiceSlug, ServiceItem> = {
 
 export const SERVICE_ORDER: ServiceSlug[] = [
   "puertas-de-seguridad",
-  "paneles-solares",
+  "servicios-electricos-residenciales",
+  "energia-solar",
 ];
 
 export function isServiceSlug(value: string): value is ServiceSlug {

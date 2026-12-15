@@ -1,14 +1,19 @@
 import { useMemo } from "react";
+import { getWhatsAppUrl, SITE } from "../data/site";
 import { SERVICE_ORDER, SERVICES, type ServiceSlug } from "../data/services";
 import { getRouteSeo } from "../data/seo";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import { AppLink } from "../context/NavigationContext";
+import { trackEvent } from "../utils/analytics";
 import { PageHero } from "../components/PageHero";
+import { WhatsAppIcon } from "../components/FloatingContactButton";
 import {
   ProjectShowcase,
   type ProjectShowcaseItem,
 } from "../components/ProjectShowcase";
 import { FaqAccordion } from "../components/FaqAccordion";
+import { QuoteForm } from "../components/QuoteForm";
 import { CtaBanner } from "../components/CtaBanner";
 
 export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
@@ -16,6 +21,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   useDocumentMeta(path);
   const seo = getRouteSeo(path);
   const service = SERVICES[slug];
+  const reduced = useReducedMotion();
 
   const idx = SERVICE_ORDER.indexOf(slug);
   const prevSlug =
@@ -38,12 +44,57 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
     [slug, service.gallery]
   );
 
+  const scrollToQuote = () => {
+    const el = document.getElementById("cotizar");
+    if (el) {
+      el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    }
+  };
+
   return (
     <section className="view" data-view="servicio" id="svView">
       <PageHero
         breadcrumbs={seo.breadcrumbs}
         title={service.n}
         lead={service.s}
+        actions={
+          <>
+            <button
+              type="button"
+              className="btn red"
+              onClick={scrollToQuote}
+            >
+              Cotizar ahora
+            </button>
+            <a
+              className="btn wa-cta"
+              href={getWhatsAppUrl(service.whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("contact_whatsapp_click", {
+                  location: "service_hero",
+                  service: slug,
+                })
+              }
+            >
+              <WhatsAppIcon />
+              <span>Cotizar por WhatsApp</span>
+            </a>
+            <a
+              className="btn ghost"
+              href={SITE.phoneHref}
+              onClick={() =>
+                trackEvent("contact_phone_click", {
+                  location: "service_hero",
+                  service: slug,
+                })
+              }
+            >
+              Llamar {SITE.phone}
+            </a>
+          </>
+        }
       />
 
       <section className="sec light">
@@ -71,7 +122,7 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
                 Fotografías y videos de {service.n.toLowerCase()}
               </h2>
               <p className="lead">
-                Material real de fabricación, acabados, cerraduras e instalación.
+                Proyectos reales e instalaciones en Bogotá y Sabana Norte.
               </p>
             </div>
           </div>
@@ -87,10 +138,12 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
         style={{ paddingTop: galleryItems.length > 0 ? 0 : undefined }}
       >
         <div className="wrap">
-          <h2 className="h2">Por qué elegirnos</h2>
-          <div className="trio">
+          <div className="sec-head sym rv">
+            <h2 className="h2">Por qué elegirnos</h2>
+          </div>
+          <div className="why-strip">
             {service.why.map((item) => (
-              <div className="tri rv" key={item.t}>
+              <div className="why-col rv" key={item.t}>
                 <h3>{item.t}</h3>
                 <p>{item.d}</p>
               </div>
@@ -99,67 +152,88 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      <section className="sec light">
-        <div className="wrap split" style={{ alignItems: "start" }}>
-          <div className="rv">
-            <h2 className="mini" style={{ marginTop: 0 }}>
-              Para cotizar, tenga a la mano
-            </h2>
-            <ul className="checks">
-              {service.rec.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+      <section className="sec light" id="cotizar">
+        <div className="wrap cgrid">
+          <div className="cinfo rv">
+            <div>
+              <p className="lab">Cotización directa</p>
+              <h2 className="nm" style={{ fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)" }}>
+                Cotizar {service.n.toLowerCase()}
+              </h2>
+            </div>
+            <div>
+              <p className="lab">Tenga a la mano</p>
+              <ul className="needs">
+                {service.rec.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            {slug === "puertas-de-seguridad" && (
+              <div>
+                <p className="lab">Fábrica en Bogotá</p>
+                <p>{SITE.fullAddress}</p>
+              </div>
+            )}
+            <div>
+              <p className="lab">Cobertura</p>
+              <p>Bogotá, Chía, Zipaquirá y Cota, Cundinamarca.</p>
+            </div>
+            <div className="cinfo-actions">
+              <a
+                className="wa-btn"
+                href={getWhatsAppUrl(service.whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("contact_whatsapp_click", {
+                    location: "service_quote",
+                    service: slug,
+                  })
+                }
+              >
+                <WhatsAppIcon />
+                <span>WhatsApp directo</span>
+              </a>
+              <a
+                className="copy"
+                style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}
+                href={SITE.phoneHref}
+                onClick={() =>
+                  trackEvent("contact_phone_click", {
+                    location: "service_quote",
+                    service: slug,
+                  })
+                }
+              >
+                {SITE.phone}
+              </a>
+            </div>
           </div>
-          <div className="how rv">
-            <h3>¿Cómo empezamos?</h3>
-            <p>Describa su proyecto y le responderemos con una cotización.</p>
-            <AppLink
-              className="btn red"
-              to="/contacto"
-              preselectedService={service.n}
-            >
-              Cotizar {service.n.toLowerCase()}
-            </AppLink>
-          </div>
+
+          <QuoteForm preselectedService={service.n} />
         </div>
       </section>
 
       {seo.faqs && <FaqAccordion items={seo.faqs} />}
 
-      {SERVICE_ORDER.length > 1 && (
-        <section
-          className="sec dark"
-          style={{ paddingBlock: "clamp(48px,6vw,80px)" }}
-        >
-          <div className="wrap">
-            <div className="pn">
-              {idx > 0 ? (
-                <AppLink to={`/${prevSlug}`}>
-                  <small>← Anterior</small>
-                  <span>{SERVICES[prevSlug].n}</span>
-                </AppLink>
-              ) : (
-                <AppLink to="/servicios">
-                  <small>← Catálogo</small>
-                  <span>Todos los servicios</span>
-                </AppLink>
-              )}
-              {idx < SERVICE_ORDER.length - 1 ? (
-                <AppLink to={`/${nextSlug}`}>
-                  <small>Siguiente →</small>
-                  <span>{SERVICES[nextSlug].n}</span>
-                </AppLink>
-              ) : (
-                <AppLink to="/contacto" preselectedService={service.n}>
-                  <small>Cotizar →</small>
-                  <span>Solicitar cotización</span>
-                </AppLink>
-              )}
-            </div>
+      <section
+        className="sec dark"
+        style={{ paddingBlock: "clamp(48px,6vw,80px)" }}
+      >
+        <div className="wrap">
+          <div className="pn">
+            <AppLink to={`/${prevSlug}`}>
+              <small>← Anterior</small>
+              <span>{SERVICES[prevSlug].n}</span>
+            </AppLink>
+            <AppLink to={`/${nextSlug}`}>
+              <small>Siguiente →</small>
+              <span>{SERVICES[nextSlug].n}</span>
+            </AppLink>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <CtaBanner />
     </section>

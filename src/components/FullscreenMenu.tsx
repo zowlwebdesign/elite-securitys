@@ -82,7 +82,7 @@ export function FullscreenMenu() {
                 aria-current={isServiceRoute ? "page" : undefined}
               >
                 <span className="m-t">Servicios</span>
-                <small>Dos líneas de trabajo</small>
+                <small>Tres líneas de trabajo</small>
               </AppLink>
               <button
                 className="m-tog"
@@ -198,7 +198,7 @@ export function FullscreenMenu() {
             Solicitar cotización
           </AppLink>
           <p className="m-hint" style={{ "--i": 7 } as CSSProperties}>
-            {SITE.coverageText}
+            {SITE.fullAddress} · {SITE.coverageText}
           </p>
         </aside>
       </div>

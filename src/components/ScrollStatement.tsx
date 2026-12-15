@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const LEAD_WORDS =
-  "Protegemos su puerta con fabricación a medida y llevamos energía solar a su".split(
+  "Protegemos su puerta, cuidamos su instalación eléctrica y llevamos energía solar a su".split(
     " "
   );
 const BOLD_WORD = "hogar.";

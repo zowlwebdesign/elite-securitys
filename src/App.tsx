@@ -19,24 +19,30 @@ import { AboutPage } from "./pages/AboutPage";
 import { ServiceDetailPage } from "./pages/ServiceDetailPage";
 import { ContactPage } from "./pages/ContactPage";
 
-const LEGACY_HASH_ROUTES = new Set([
-  "inicio",
-  "servicios",
-  "quienes-somos",
-  "contacto",
-  ...SERVICE_ORDER,
-]);
+const ROUTE_ALIASES: Record<string, string> = {
+  inicio: "/",
+  servicios: "/servicios",
+  "quienes-somos": "/quienes-somos",
+  contacto: "/contacto",
+  "puertas-de-seguridad": "/puertas-de-seguridad",
+  "servicios-electricos-residenciales": "/servicios-electricos-residenciales",
+  "electricidad-residencial": "/servicios-electricos-residenciales",
+  "energia-solar": "/energia-solar",
+  "enegia-solar": "/energia-solar",
+  "paneles-solares": "/energia-solar",
+};
 
 function LegacyHashRedirect() {
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!hash) return;
-    const target = hash.slice(1);
-    if (!LEGACY_HASH_ROUTES.has(target)) return;
-    navigate(target === "inicio" ? "/" : `/${target}`, { replace: true });
-  }, [hash, navigate]);
+    const key = hash.slice(1).toLowerCase();
+    const target = ROUTE_ALIASES[key];
+    if (!target) return;
+    navigate(`${target}${search}`, { replace: true });
+  }, [hash, search, navigate]);
 
   return null;
 }
@@ -64,10 +70,6 @@ function AppShell() {
                 element={<ServiceDetailPage slug={slug} />}
               />
             ))}
-            <Route
-              path="/electricidad-residencial"
-              element={<Navigate to="/servicios" replace />}
-            />
             <Route path="*" element={<FallbackRedirect />} />
           </Routes>
         </main>
@@ -79,12 +81,17 @@ function AppShell() {
 }
 
 function FallbackRedirect() {
-  const { pathname } = useLocation();
-  const maybeSlug = pathname.slice(1);
-  if (isServiceSlug(maybeSlug)) {
-    return <ServiceDetailPage slug={maybeSlug} />;
+  const { pathname, search } = useLocation();
+  const normalized = pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+
+  if (isServiceSlug(normalized)) {
+    return <Navigate to={`/${normalized}${search}`} replace />;
   }
-  return <Navigate to="/" replace />;
+  const aliasTarget = ROUTE_ALIASES[normalized];
+  if (aliasTarget) {
+    return <Navigate to={`${aliasTarget}${search}`} replace />;
+  }
+  return <Navigate to={`/${search}`} replace />;
 }
 
 export default function App() {

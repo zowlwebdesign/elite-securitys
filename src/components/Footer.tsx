@@ -85,6 +85,7 @@ export function Footer({ footerRef }: { footerRef: RefObject<HTMLElement | null>
                   {SITE.mail}
                 </a>
               </li>
+              <li>{SITE.fullAddress}</li>
               <li>{SITE.coverageText}</li>
             </ul>
           </div>

@@ -48,24 +48,24 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "¿Qué otros servicios ofrece Elite Securitys?",
     answer:
-      "Además de la fabricación e instalación de puertas de seguridad, ofrecemos asesoría e instalación de soluciones con paneles solares para viviendas y negocios.",
+      "Además de la fabricación e instalación de puertas de seguridad, ofrecemos servicios eléctricos residenciales (tableros, protecciones y acometidas) y soluciones en energía solar con paneles fotovoltaicos.",
   },
 ];
 
 export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   "/": {
     path: "/",
-    title: "Elite Securitys | Puertas de Seguridad y Paneles Solares",
+    title: "Elite Securitys | Puertas, Electricidad y Energía Solar",
     description:
-      "Fabricación de puertas de seguridad, cerraduras multipunto y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
+      "Fabricación de puertas de seguridad, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización hoy!",
     breadcrumbs: [{ label: "Inicio", to: "/" }],
     faqs: HOME_FAQS,
   },
   "/servicios": {
     path: "/servicios",
-    title: "Servicios de Seguridad y Energía Solar | Elite Securitys",
+    title: "Servicios de Seguridad, Eléctrico y Solar | Elite Securitys",
     description:
-      "Conozca nuestras dos líneas de trabajo: puertas de seguridad a medida y paneles solares en Bogotá, Chía, Zipaquirá y Cota. ¡Solicite su cotización!",
+      "Conozca nuestras tres líneas: puertas de seguridad a medida, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota.",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Servicios", to: "/servicios" },
@@ -73,9 +73,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   "/quienes-somos": {
     path: "/quienes-somos",
-    title: "Quiénes Somos | Fabricantes de Puertas | Elite Securitys",
+    title: "Quiénes Somos | Fabricantes e Instaladores | Elite Securitys",
     description:
-      "Conozca a Elite Securitys: fabricación directa de puertas de seguridad y soluciones con paneles solares en Bogotá, Chía, Zipaquirá y Cota hoy.",
+      "Conozca a Elite Securitys: puertas de seguridad, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota hoy mismo.",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Quiénes somos", to: "/quienes-somos" },
@@ -83,9 +83,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   "/contacto": {
     path: "/contacto",
-    title: "Cotización Puertas y Paneles Solares | Elite Securitys",
+    title: "Cotización Puertas, Electricidad y Solar | Elite Securitys",
     description:
-      "Solicite cotización en línea de puertas de seguridad a medida o paneles solares en Bogotá, Chía, Zipaquirá y Cota. Atención directa con Elite Securitys.",
+      "Solicite cotización en línea de puertas de seguridad, servicios eléctricos residenciales o energía solar en Bogotá, Chía, Zipaquirá y Cota ahora.",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Contacto", to: "/contacto" },
@@ -115,22 +115,54 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       },
     ],
   },
-  "/paneles-solares": {
-    path: "/paneles-solares",
-    title: "Soluciones de Paneles Solares en Bogotá | Elite Securitys",
+  "/servicios-electricos-residenciales": {
+    path: "/servicios-electricos-residenciales",
+    title: "Servicios Eléctricos Residenciales Bogotá | Elite Securitys",
     description:
-      "Asesoría y soluciones de paneles solares para hogares y negocios en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
+      "Servicios eléctricos residenciales en Bogotá, Chía, Zipaquirá y Cota: tableros de circuitos, totalizadores e instalaciones seguras. ¡Cotice hoy!",
     breadcrumbs: [
       { label: "Inicio", to: "/" },
       { label: "Servicios", to: "/servicios" },
-      { label: "Paneles solares", to: "/paneles-solares" },
+      {
+        label: "Servicios eléctricos residenciales",
+        to: "/servicios-electricos-residenciales",
+      },
     ],
-    serviceSlug: "paneles-solares",
+    serviceSlug: "servicios-electricos-residenciales",
     faqs: [
       {
-        question: "¿Cómo inicia el proceso de asesoría en paneles solares?",
+        question: "¿Qué información necesito para cotizar un servicio eléctrico?",
+        answer:
+          "Indíquenos el tipo de trabajo que necesita, el municipio, el tipo de vivienda y, si es posible, fotografías del tablero o instalación actual.",
+      },
+      {
+        question: "¿Realizan adecuación de tableros de circuitos y totalizadores?",
+        answer:
+          "Sí, trabajamos adecuación de tableros residenciales, breakers termomagnéticos y totalizadores en Bogotá, Chía, Zipaquirá y Cota.",
+      },
+    ],
+  },
+  "/energia-solar": {
+    path: "/energia-solar",
+    title: "Energía Solar y Paneles en Bogotá | Elite Securitys",
+    description:
+      "Asesoría e instalación de energía solar y paneles fotovoltaicos en Bogotá, Chía, Zipaquirá y Cota. Solicite su propuesta por escrito con nosotros.",
+    breadcrumbs: [
+      { label: "Inicio", to: "/" },
+      { label: "Servicios", to: "/servicios" },
+      { label: "Energía solar", to: "/energia-solar" },
+    ],
+    serviceSlug: "energia-solar",
+    faqs: [
+      {
+        question: "¿Cómo inicia el proceso de asesoría en energía solar?",
         answer:
           "Revisamos el tipo de inmueble, municipio, consumo aproximado y condiciones de cubierta antes de entregar una propuesta clara por escrito.",
+      },
+      {
+        question: "¿Incluyen inversor y tablero de protecciones solares?",
+        answer:
+          "Sí, diseñamos e instalamos el arreglo de paneles junto con su inversor y tablero de protecciones acorde a las condiciones reales de su proyecto.",
       },
     ],
   },
@@ -170,6 +202,7 @@ export function buildJsonLdGraph(meta: RouteSeoMeta, baseUrl = SITE_URL) {
       areaServed: [...SITE.coverage],
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE.address,
         addressLocality: "Bogotá",
         addressRegion: "Cundinamarca",
         addressCountry: "CO",

@@ -14,8 +14,8 @@ export function ServicesPage() {
     <section className="view" data-view="servicios">
       <PageHero
         breadcrumbs={seo.breadcrumbs}
-        title="Dos líneas de servicio"
-        lead="Puertas de seguridad y paneles solares en Bogotá, Chía, Zipaquirá y Cota."
+        title="Tres líneas de servicio"
+        lead="Puertas de seguridad, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota."
       />
       <section className="sec dark" style={{ paddingTop: 0 }}>
         <h2 className="sr-only">Líneas de servicio disponibles</h2>

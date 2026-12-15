@@ -42,10 +42,10 @@ const HERO_GRID_IMAGES = [
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "elite",
-    topText: "Puertas de seguridad y paneles solares",
+    topText: "Puertas de seguridad, electricidad y energía solar",
     mainText: "Elite Securitys",
     subtitle:
-      "Fabricación de puertas de seguridad y soluciones con paneles solares en Bogotá y Cundinamarca.",
+      "Fabricación de puertas de seguridad, servicios eléctricos residenciales y energía solar en Bogotá, Chía, Zipaquirá y Cota.",
     focusCol: 0,
   },
   {
@@ -58,10 +58,10 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "energia",
-    topText: "SOLUCIONES FOTOVOLTAICAS",
+    topText: "ELÉCTRICOS Y FOTOVOLTAICOS",
     mainText: "ENERGÍA SOLAR",
     subtitle:
-      "Asesoría e instalación de sistemas de paneles solares para viviendas y negocios.",
+      "Servicios eléctricos residenciales e instalación de sistemas de energía solar para su hogar.",
     focusCol: 1,
   },
 ];

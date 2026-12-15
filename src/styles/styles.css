@@ -1190,6 +1190,73 @@ button {
   color: #C8C8CD
 }
 
+.phero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px
+}
+
+@media(max-width:600px) {
+  .phero-actions {
+    flex-direction: column;
+    align-items: stretch
+  }
+  .phero-actions .btn {
+    width: 100%;
+    justify-content: center
+  }
+}
+
+.why-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line-d);
+  border-bottom: 1px solid var(--line-d)
+}
+
+@media(min-width:860px) {
+  .why-strip {
+    grid-template-columns: repeat(3, 1fr)
+  }
+}
+
+.why-col {
+  padding: clamp(24px, 3.5vw, 40px) clamp(16px, 2.5vw, 32px);
+  text-align: center;
+  border-bottom: 1px solid var(--line-d)
+}
+
+.why-col:last-child {
+  border-bottom: 0
+}
+
+@media(min-width:860px) {
+  .why-col {
+    border-bottom: 0;
+    border-right: 1px solid var(--line-d)
+  }
+  .why-col:last-child {
+    border-right: 0
+  }
+}
+
+.why-col h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: #fff;
+  margin-bottom: 10px
+}
+
+.why-col p {
+  color: var(--mute-d);
+  font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 32ch;
+  margin-inline: auto
+}
+
 .phero .h1 {
   max-width: 16ch
 }
@@ -3802,7 +3869,7 @@ html {
 }
 @media(min-width: 760px) {
   .sv-links-index {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 .sv-index-link {

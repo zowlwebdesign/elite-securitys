@@ -94,6 +94,10 @@ export function ContactPage() {
               </a>
             </div>
             <div>
+              <p className="lab">Fábrica (Puertas de seguridad)</p>
+              <p>{SITE.fullAddress}</p>
+            </div>
+            <div>
               <p className="lab">Cobertura</p>
               <p>Bogotá, Chía, Zipaquirá y Cota, Cundinamarca.</p>
             </div>
